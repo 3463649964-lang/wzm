@@ -32,3 +32,7 @@ open WZMOfflinePrototype.xcodeproj
 
 模拟器包用于验证 UI 和资源层。安装到实体 iPhone 还需要 Apple Developer Team、开发证书和 provisioning profile。可以把这些配置放到 GitHub Actions secrets，也可以使用远程 Mac 完成最后签名。
 
+## GitHub runner 不可用时
+
+仓库还包含 `codemagic.yaml`。把仓库连接到 Codemagic 后选择 `ios-simulator` 工作流，可使用云端 macOS 构建未签名模拟器包。实体 iPhone 仍需要 Apple Developer 签名材料。
+
