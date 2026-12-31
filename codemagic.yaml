@@ -30,30 +30,30 @@ workflows:
     artifacts:
       - WZMOfflinePrototype-simulator.zip
 
-auto-ios-device:
-  name: WZM iOS Device
-  max_build_duration: 30
-  environment:
-    xcode: latest
-    ios_signing:
-      distribution_type: development
-      bundle_identifier: local.wzm.offlineprototype
-  scripts:
-    - name: Install XcodeGen
-      script: |
-        if ! command -v xcodegen >/dev/null 2>&1; then
-          brew install xcodegen
-        fi
-    - name: Generate Xcode project
-      script: xcodegen generate
-    - name: Apply signing profiles
-      script: xcode-project use-profiles
-    - name: Build signed IPA
-      script: |
-        xcode-project build-ipa \
-          --project "$CM_BUILD_DIR/WZMOfflinePrototype.xcodeproj" \
-          --scheme "WZMOfflinePrototype"
-  artifacts:
-    - build/ios/ipa/*.ipa
-    - /tmp/xcodebuild_logs/*.log
+  auto-ios-device:
+    name: WZM iOS Device
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: development
+        bundle_identifier: local.wzm.offlineprototype
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Build signed IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/WZMOfflinePrototype.xcodeproj" \
+            --scheme "WZMOfflinePrototype"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
 
