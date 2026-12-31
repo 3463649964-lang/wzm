@@ -1,0 +1,35 @@
+name: Repository validation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Resources/**"
+      - "Sources/**"
+      - ".github/workflows/repo-check.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate map manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          manifest = json.loads(pathlib.Path("Resources/maps_manifest.json").read_text(encoding="utf-8"))
+          root = pathlib.Path("Resources/WZMMaps")
+          for item in manifest:
+              path = root / item["fileName"]
+              if not path.exists():
+                  if item["status"] == "candidate":
+                      raise SystemExit(f"missing candidate: {path}")
+                  continue
+              data = path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              if len(data) != item["bytes"] or digest != item["sha256"]:
+                  raise SystemExit(f"hash mismatch: {path}")
+          print("map manifest: PASS")
+          PY
+
