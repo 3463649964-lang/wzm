@@ -1,0 +1,32 @@
+workflows:
+  ios-simulator:
+    name: WZM iOS Simulator
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+      - name: Generate Xcode project
+        script: xcodegen generate
+      - name: Build simulator app
+        script: >-
+          xcodebuild
+          -project WZMOfflinePrototype.xcodeproj
+          -scheme WZMOfflinePrototype
+          -sdk iphonesimulator
+          -configuration Debug
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+          build
+      - name: Package simulator app
+        script: >-
+          ditto -c -k --sequesterRsrc --keepParent
+          build/Build/Products/Debug-iphonesimulator/WZMOfflinePrototype.app
+          WZMOfflinePrototype-simulator.zip
+    artifacts:
+      - WZMOfflinePrototype-simulator.zip
+
