@@ -1,0 +1,47 @@
+name: iOS prototype build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Sources/**"
+      - "Resources/**"
+      - "project.yml"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator
+        run: >-
+          xcodebuild
+          -project WZMOfflinePrototype.xcodeproj
+          -scheme WZMOfflinePrototype
+          -sdk iphonesimulator
+          -configuration Debug
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Package simulator app
+        run: >-
+          ditto -c -k --sequesterRsrc --keepParent
+          build/Build/Products/Debug-iphonesimulator/WZMOfflinePrototype.app
+          WZMOfflinePrototype-simulator.zip
+
+      - name: Upload simulator artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WZMOfflinePrototype-simulator
+          path: WZMOfflinePrototype-simulator.zip
+

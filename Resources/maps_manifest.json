@@ -1,0 +1,53 @@
+[
+  {
+    "id": "shipment",
+    "title": "Shipment",
+    "engineMapName": "mp_mgl_shipment_iw9",
+    "fileName": "oldmap_mp_mgl_shipment_iw9_b5032777.bin",
+    "bytes": 587316,
+    "sha256": "6634a573de4ddfda1bc6badd456de14711b0db829d2ce13066034b306ca3e65c",
+    "source": "work/open-wzm-next/maps",
+    "status": "candidate"
+  },
+  {
+    "id": "luxury",
+    "title": "Luxury",
+    "engineMapName": "mp_mgl_luxury",
+    "fileName": "oldmap_mp_mgl_luxury_726217fb.bin",
+    "bytes": 2554868,
+    "sha256": "337884317893f0afc93772a30fc5a899af7a52e5c170cee35b45e16280433c24",
+    "source": "work/open-wzm-next/maps",
+    "status": "candidate"
+  },
+  {
+    "id": "favela",
+    "title": "Bitvela / Favela",
+    "engineMapName": "mp_mgl_favela_alt",
+    "fileName": "oldmap_mp_mgl_favela_alt_0b8cebcd.bin",
+    "bytes": 1902528,
+    "sha256": "9f9b07415b42c78392c3f79cbcc4e146bc74abe9407e3643186bfa0787b926d4",
+    "source": "work/open-wzm-next/maps",
+    "status": "candidate"
+  },
+  {
+    "id": "nuketown",
+    "title": "Nuketown",
+    "engineMapName": "mp_mgl_nuketown",
+    "fileName": "oldmap_mp_mgl_nuketown_06ab3ed1.bin",
+    "bytes": 54383651,
+    "sha256": "b1e1efb560876097643040948a242867b54167167d032995b07ebf46079a2fe0",
+    "source": "work/open-wzm-next/maps",
+    "status": "unverified"
+  },
+  {
+    "id": "scrapyard",
+    "title": "Scrapyard",
+    "engineMapName": "mp_scrapyard_mobile",
+    "fileName": "oldmap_mp_scrapyard_mobile_aa5ebf2d.bin",
+    "bytes": 1516497,
+    "sha256": "0803acd6cd2eb8ff5642fab3371d885e2db5ec2f4d9959639ebca797699c3416",
+    "source": "work/open-wzm-next/maps",
+    "status": "unverified"
+  }
+]
+

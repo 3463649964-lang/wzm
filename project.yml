@@ -1,0 +1,22 @@
+name: WZMOfflinePrototype
+options:
+  bundleIdPrefix: local.wzm
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  WZMOfflinePrototype:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/WZMOfflinePrototype
+    resources:
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.wzm.offlineprototype
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 5.9
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+
