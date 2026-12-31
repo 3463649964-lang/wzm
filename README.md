@@ -36,3 +36,7 @@ open WZMOfflinePrototype.xcodeproj
 
 仓库还包含 `codemagic.yaml`。把仓库连接到 Codemagic 后选择 `ios-simulator` 工作流，可使用云端 macOS 构建未签名模拟器包。实体 iPhone 仍需要 Apple Developer 签名材料。
 
+### 真机 IPA 工作流
+
+`codemagic.yaml` 还包含 `auto-ios-device`。在 Codemagic Team settings 中启用 Apple Developer Portal 集成，并为 `local.wzm.offlineprototype` 配置自动签名后，选择该工作流即可生成 `build/ios/ipa/*.ipa`。如果你使用自己的 Bundle ID，需要同时修改 `project.yml` 和 `codemagic.yaml` 中的 Bundle ID。
+
