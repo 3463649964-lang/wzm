@@ -27,6 +27,8 @@ Windows 不能直接运行模拟器包，也不能在本机执行 Xcode。没有
 
 如果日志提示 Bundle ID、证书或 provisioning profile 不匹配，先修正 Codemagic 的签名配置，再重新构建。模拟器工作流成功并不代表真机签名已经配置完成。
 
+常见错误 `No matching profiles found for bundle identifier "local.wzm.offlineprototype" and distribution type "development"` 表示 Codemagic 还没有可用的开发描述文件。此时在 Apple Developer 后台注册同名 App ID，登记测试设备 UDID，再在 Codemagic Team settings 的 Apple Developer Portal 集成中启用自动签名。也可以把 `project.yml` 和 `codemagic.yaml` 中的占位 Bundle ID 一起改成你已经注册的 App ID。
+
 ## 4. 在 Windows 上安装到 iPhone
 
 把 IPA 下载到 Windows 后，可以使用 AltStore/SideStore 或 Sideloadly 这类本地侧载工具。工具需要你在本机完成 Apple 登录和设备配对，登录信息不要交给第三方。
