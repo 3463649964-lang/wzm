@@ -11,7 +11,7 @@ on:
 
 jobs:
   simulator:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,4 +44,5 @@ jobs:
         with:
           name: WZMOfflinePrototype-simulator
           path: WZMOfflinePrototype-simulator.zip
+
 
